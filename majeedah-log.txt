@@ -1,0 +1,2 @@
+Majeedah Project Log (I'll probs turn this into a readme later)
+- uisng this text file to make sure branching is setup correctly
