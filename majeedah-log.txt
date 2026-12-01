@@ -1,2 +1,3 @@
 Majeedah Project Log (I'll probs turn this into a readme later)
 - uisng this text file to make sure branching is setup correctly
+- make sure to organise the pictures into an img folder and organise stuff at some point

@@ -1,0 +1,31 @@
+.container {
+    font-family: "Segoe UI";
+
+    display: grid;
+    grid-template:
+    "sidebar timetable"
+    / 1fr 3fr;
+    grid-gap: 10px; 
+    border: 1px solid black;
+}
+
+sidebar{grid-area: sidebar}
+timetable{grid-area: timetable}
+
+.container > * {
+    padding: 5px;
+    border: 1px solid black;
+}
+
+.event {
+    display: grid;
+    grid-template: 
+    "eventinfo timeview"
+    /3fr 1fr;
+    padding: 5px;
+    border: 1px solid black;
+}
+
+eventinfo{grid-area: event-info}
+timeview{grid-area: time-view;}
+
