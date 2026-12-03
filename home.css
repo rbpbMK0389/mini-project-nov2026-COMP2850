@@ -46,6 +46,21 @@ timetable{grid-area: timetable}
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
+    overflow-y: scroll;
+}
+
+.event-sel {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+#selected {
+    background-color: lightgray;
+}
+
+#selected .time-view {
+    background-color: gray;
 }
 
 .event {
@@ -56,6 +71,7 @@ timetable{grid-area: timetable}
     padding: 10px;
     border: 1px solid black;
     flex-grow: 1;
+    min-height: fit-content;
 }
 
 .event h1 {
