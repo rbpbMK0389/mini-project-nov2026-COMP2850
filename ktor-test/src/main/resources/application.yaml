@@ -4,4 +4,6 @@ ktor:
     host: "localhost"
   application:
     modules:
-      - com.example.com.RoutingKt.configureRouting
+      - com.example.com.MainKt.mainModule
+      
+

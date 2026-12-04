@@ -9,32 +9,50 @@ import java.time.LocalTime
 
 data class Event (
     val day: DayOfWeek,
-    val lectureCode: String,
+    val moduleCode: String,
     val module: String,
-    val time: LocalTime,
+    val typeOfClass: String, //haf: to see whether its lec, labs or tutorials
+    val startTime: LocalTime, //haf: added start and end time instead 
+    val endTime : LocalTime, 
+    val location: String,  // haf: added location 
+    val professor: String, // haf: added prof details
     val seeAllStatus: Boolean
 )
 
-val eventList = mutableListOf<Event>()
 
 fun readFile(filePath: String): List<Event> {
     val file = File(filePath)
+    val eventList = mutableListOf<Event>()
     require(file.exists()) {"File does not exist"}
-
-    file.forEachLine {
-        val parts = it.split(",")
+    
+    
+    // haf: added to skip the first line when needed to loop through csv file 
+    val lines = file.readLines()
+    val dataLines = lines.drop(1)
+    
+    for (line in dataLines){
+        val parts = line.split(",")
+    
+    // haf: updated values based on changes in data class
         val event = Event(
             DayOfWeek.valueOf(parts[0].uppercase().trim()),
-            parts[1], 
-            parts[2],
-            LocalTime.parse(parts[3].trim()),
-            parts[4].toBoolean()
+            parts[1].trim(),
+            parts[2].trim(),
+            parts[3].trim(),
+            LocalTime.parse(parts[4].trim()),
+            LocalTime.parse(parts[5].trim()),
+            parts[6].trim(),
+            parts[7].trim(),
+            parts[8].trim().toBoolean()
             )
         eventList.add(event)
     }
-
-    return eventList.removeAt(0)
+    
+    return eventList
 }
+
+    
+    
 
 
 

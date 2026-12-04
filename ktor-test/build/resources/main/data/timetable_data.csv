@@ -1,0 +1,11 @@
+day, module-code, module, typeOfClass, start-time, end-time, location, professor, see-all-status
+Monday, 2850, Software Engineering, Lecture, 09:00, 11:00, Cohen A & B, Dr Thomas, false
+Monday, 2870, Maths, Lecture, 13:00, 14:00, Roger Stevens LT1, Dr Patel, false
+Tuesday, 2870, Maths, Tutorial, 10:00, 11:00, Bragg 2.10, Dr Patel, true
+Tuesday, 2870, Maths, Tutorial, 13:00, 14:00, Bragg 2.10, Dr Patel, true
+Tuesday, 2870, Maths, Tutorial, 17:00, 18:00, Bragg 2.12, Dr Patel, true
+Wednesday, 2850, Software Engineering, Lab, 10:00, 12:00, Cohen Lab 1, Dr Thomas, true
+Wednesday, 2850, Software Engineering, Lab, 14:00, 16:00, Cohen Lab 1, Dr Thomas, true
+Thursday, 2860, Cryptography, Lecture, 11:00, 12:00, Roger Stevens LT2, Dr Okafor, false
+Friday, 2860, Cryptography, Tutorial, 09:00, 10:00, Bragg 2.04, Dr Williams, true
+Friday, 2860, Cryptography, Tutorial, 15:00, 16:00, Bragg 2.04, Dr Williams, true

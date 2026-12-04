@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,66 @@
     <title>Home</title>
 </head>
 <body>
-    <h1>This is a placeholder homepage</h1>
+    <h1>Your Timetable</h1>
+    <pre id="output"></pre>
+
+    <!-- haf: displaying the timetable on the frontend -->
+    <script>
+        async function loadEvents() {
+            const response = await fetch("/events");
+            const events = await response.json();
+
+            // to only seee ur timetable and not the whole event
+            const seen = new Set();
+            const mine = [];
+
+            events.forEach(e =>{
+                const key = e.moduleCode + " - " + e.typeOfClass;
+
+                if (!seen.has(key)){
+                    seen.add(key);
+                    mine.push(e)
+                }
+            })
+
+            let lastDay = "";
+
+            mine.forEach(e => {
+
+                // headings for when its a different day 
+                if (e.day != lastDay) {
+                    const heading = document.createElement("h2");
+                    heading.textContent = e.day;
+
+                    document.getElementById("output").appendChild(heading);
+
+                    lastDay = e.day;
+                }
+
+                const line = document.createElement("p");
+
+                line.textContent = e.module + " - " + e.typeOfClass
+                    + " - " + e.startTime + " to " + e.endTime;
+
+                // Add a button if the event has other options
+                if (e.seeAllStatus == true) {
+                    const btn = document.createElement("button");
+
+                    btn.textContent = "See all options";
+
+                    btn.onclick = () => {
+                        alert("Clicked " + e.module);
+                    };
+
+                    line.appendChild(btn);
+                }
+
+                // Add the event to the webpage
+                document.getElementById("output").appendChild(line);
+            });
+        }
+
+        loadEvents();
+    </script>
 </body>
 </html>
