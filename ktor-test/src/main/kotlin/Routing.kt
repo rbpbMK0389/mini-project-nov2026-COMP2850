@@ -9,6 +9,7 @@ import io.ktor.http.*
 import io.ktor.server.pebble.*  
 
 // haf: Converted one Event into JSON so can interact w frontend via js 
+// lowkey just ignore this for now lol 
 fun Event.toJson() = """{
     "day": "$day",
     "moduleCode": "$moduleCode",
