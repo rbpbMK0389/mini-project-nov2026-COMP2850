@@ -6,6 +6,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.http.content.staticResources
 import io.ktor.http.*
+import io.ktor.server.pebble.*  
 
 // haf: Converted one Event into JSON so can interact w frontend via js 
 fun Event.toJson() = """{
@@ -34,5 +35,16 @@ fun Application.configureRouting() {
 
             call.respondText(json, ContentType.Application.Json)
         }
+        // haf: created timetable route
+        
+       get("/timetable") {
+
+            val all = readFile("src/main/resources/data/timetable_data.csv")
+            val mine = all.distinctBy { it.moduleCode to it.typeOfClass }
+            val byDay = mine.groupBy { it.day }
+
+            call.respond(PebbleContent("timetable.peb", mapOf("byDay" to byDay)))
+}
+
     }
 }

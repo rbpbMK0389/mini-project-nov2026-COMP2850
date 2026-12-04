@@ -18,6 +18,7 @@ dependencies {
     implementation(ktorLibs.server.config.yaml)
     implementation(ktorLibs.server.core)
     implementation(ktorLibs.server.netty)
+    implementation(ktorLibs.server.pebble) //haf: added for pebble template
     implementation(libs.logback.classic)
 
     testImplementation(kotlin("test"))
