@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Timetable</title>
+</head>
+<body>
+    <h1>Your Timetable</h1>
+
+    {% for entry in byDay %}
+        <h2>{{ entry.key }}</h2>
+        {% for e in entry.value %}
+            <p>{{ e.module }} - {{ e.typeOfClass }} - {{ e.startTime }} to {{ e.endTime }}
+                {% if e.seeAllStatus %}<form action="/tutorials.html" method="get" style="display:inline"><button>See all options</button></form>{% endif %}
+            </p>
+        {% endfor %}
+    {% endfor %}
+</body>
+</html>

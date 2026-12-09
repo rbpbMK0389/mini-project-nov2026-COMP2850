@@ -7,6 +7,8 @@ import java.time.LocalTime
 // using PLACEHOLDER DATAA CHANGEEEEEE LATER
 // needs some tests too
 
+// ADD A TUTORIAL SELECTED BOOL IN CSV
+
 data class Event (
     val day: DayOfWeek,
     val moduleCode: String,
@@ -16,7 +18,8 @@ data class Event (
     val endTime : LocalTime, 
     val location: String,  // haf: added location 
     val professor: String, // haf: added prof details
-    val seeAllStatus: Boolean
+    val seeAllStatus: Boolean,
+    val chosenEvent: Boolean
 )
 
 
@@ -43,7 +46,8 @@ fun readFile(filePath: String): List<Event> {
             LocalTime.parse(parts[5].trim()),
             parts[6].trim(),
             parts[7].trim(),
-            parts[8].trim().toBoolean()
+            parts[8].trim().toBoolean(),
+            parts[9].trim().toBoolean()
             )
         eventList.add(event)
     }

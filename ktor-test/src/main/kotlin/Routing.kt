@@ -19,7 +19,8 @@ fun Event.toJson() = """{
     "endTime": "$endTime",
     "location": "$location",
     "professor": "$professor",
-    "seeAllStatus": $seeAllStatus
+    "seeAllStatus": $seeAllStatus,
+    "chosenEvent": $chosenEvent
 }"""
 
 fun Application.configureRouting() {
@@ -38,14 +39,30 @@ fun Application.configureRouting() {
         }
         // haf: created timetable route
         
-       get("/timetable") {
+        get("/") {
 
+            val all = readFile("src/main/resources/data/timetable_data.csv") //reads csv data
+            val mine = all.filter { it.chosenEvent == true } //only shows the 1st of a set of tutorials
+            val byDay = mine.groupBy { it.day } // groups events by day
+            val nextClass = byDay.values.firstOrNull()?.firstOrNull()
+
+            call.respond(PebbleContent("timetable.peb", mapOf("byDay" to byDay, "nextClass" to (nextClass ?: ""))))
+        }
+
+        get("/tutorial-select") {
+            //TODO: each set of tutorial select screens needs its own url
             val all = readFile("src/main/resources/data/timetable_data.csv")
-            val mine = all.distinctBy { it.moduleCode to it.typeOfClass }
-            val byDay = mine.groupBy { it.day }
+            //filter events by seeAllStatus == true
+            val canBeSelected = all.filter { it.seeAllStatus == true}
+            //group events by day
 
-            call.respond(PebbleContent("timetable.peb", mapOf("byDay" to byDay)))
-}
+            val byDay = canBeSelected.groupBy { it.day }
 
+            //group events by type and module
+
+            val eventOptions = byDay
+                                    // .filter { it.typeOfClass }
+                                    .groupBy {it.module to it.typeOfClass}
+        }
     }
 }
