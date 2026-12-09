@@ -20,7 +20,29 @@ data class Event (
     val professor: String, // haf: added prof details
     val seeAllStatus: Boolean,
     val chosenEvent: Boolean
+) {
+    val groupId: String
+        get() = "$moduleCode-${typeOfClass.trim().lowercase().replace(" ", "-")}-${module.trim().lowercase().replace(" ", "-")}"
+}
+
+data class DayEvents(
+    val day: DayOfWeek,
+    val events: List<Event>
 )
+
+data class SelectGroup(
+    val id: String,
+    val module: String,
+    val typeOfClass: String,
+    val days: List<DayEvents>
+)
+
+fun List<Event>.byDay(): List<DayEvents> =
+    groupBy { it.day }
+        .map { (day, events) -> DayEvents(day, events.sortedBy { it.startTime }) }
+        .sortedBy { it.day }
+
+
 
 
 fun readFile(filePath: String): List<Event> {

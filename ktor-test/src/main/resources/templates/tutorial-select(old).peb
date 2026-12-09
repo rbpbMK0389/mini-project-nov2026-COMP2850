@@ -4,19 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tutorial Select</title>
-    <link rel="stylesheet" href="home.css"></link>
+    <link rel="stylesheet" href="/home.css"></link>
 </head>
 <body>
     <div class="container">
         <div class="sidebar">
             <h1 class="user-name">
-                Welcome, Maj
+                Select your Class
             </h1>
-            <img class="pfp" src="placeholder.png">
-            <h2 class="next-room">Next Room: Chemistry LT A(*)</h2>
-            <h1 class="next-lecture-time">
-                13:00(*)
-            </h1>
+            <img class="pfp" src="/placeholder.png">
         </div>
         <div class="timetable">
             <div class="event-sel">

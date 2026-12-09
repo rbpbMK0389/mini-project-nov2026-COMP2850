@@ -55,15 +55,12 @@ timetable{grid-area: timetable}
     flex-grow: 1;
 }
 
-#selected {
+.eventselected {
     background-color: lightgray;
 }
 
-#selected .time-view {
-    background-color: gray;
-}
 
-.event {
+.event, .eventselected {
     display: grid;
     grid-template: 
     "eventinfo timeview"
@@ -92,12 +89,16 @@ timetable{grid-area: timetable}
     
 }
 
-.change-times {
+.change-times, .confirm {
     border: 1px solid black;
     padding: 5px;
     background-color: lightgray;
     font-style: italic;
 
+}
+
+.confirm {
+    background-color: gray;
 }
 
 

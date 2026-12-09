@@ -15,7 +15,7 @@
             </h1>
             <img class="pfp" src="placeholder.png">
             {% if nextClass is not null %}
-                <h2 class="next-room">Next Room: {{ nextClass.location }}</h2>
+                <h1 class="next-room">Next Room: {{ nextClass.location }}</h1>
                 <h1 class="next-lecture-time">
                     {{ nextClass.startTime }}
                 </h1>
@@ -23,30 +23,22 @@
         </div>
 
         <div class="timetable">
-            {% for entry in byDay %}
+            {% for d in byDay %}
                 <div class="day-group">
-                    <h1 class="day">
-                        {{ entry.key }}
-                    </h1>
+                    <h1 class="day">{{ d.dayName }}</h1>
 
-                    {% for e in entry.value %}
+                    {% for e in d.events %}
                         <div class="event">
                             <div class="event-info">
-                                <h3 class="lecture-code">
-                                    {{ e.moduleCode }}
-                                </h3>
-                                <h3 class="room">
-                                    Room: {{ e.location }}
-                                </h3>
+                                <h3 class="lecture-code">{{ e.moduleCode }}</h3>
+                                <h3 class="room">Room: {{ e.location }}</h3>
                                 <p>{{ e.typeOfClass }} // {{ e.module }}</p>
                             </div>
                             <div class="time-view">
-                                <h1 class="time">
-                                    {{ e.startTime }} to {{ e.endTime }}
-                                </h1>
+                                <h1 class="time">{{ e.startTime }} to {{ e.endTime }}</h1>
                                 {% if e.seeAllStatus %}
                                     <h1 class="change-times">
-                                        See All
+                                        <a href="/tutorial-select/{{ e.groupId }}">See All</a>
                                     </h1>
                                 {% endif %}
                             </div>
