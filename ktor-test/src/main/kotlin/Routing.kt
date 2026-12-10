@@ -44,6 +44,7 @@ fun Application.configureRouting() {
         }
 
     routing {
+        reminderRoutes(allEvents)
         staticResources("/", "static")
 
         // haf: created events route
