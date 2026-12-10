@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/home.css">
+    <title>Reminders</title>
+    <style>
+        .reminders-page { font-family: "Segoe UI"; max-width: 800px; margin: 20px auto; padding: 0 10px; }
+        .reminders-page table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .reminders-page th, .reminders-page td { border: 1px solid black; padding: 6px 10px; text-align: left; }
+        .reminders-page th { background-color: lightgray; }
+        .notif-bar { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="reminders-page">
+        <a href="/">&larr; Back to timetable</a>
+        <h1>Class reminders</h1>
+        <p>Pick how long before each class you want a notification. Keep this page open in a tab for them to appear.</p>
+
+        <div class="notif-bar">
+            <button type="button" id="enable-notifications">Enable notifications</button>
+            <button type="button" id="test-notification">Send test</button>
+            <span id="notif-status"></span>
+        </div>
+
+        <form method="post" action="/reminders">
+            <table>
+                <tr>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Class</th>
+                    <th>Remind me</th>
+                </tr>
+                {% for r in rows %}
+                <tr class="reminder-row"
+                    data-key="{{ r.key }}"
+                    data-day="{{ r.day }}"
+                    data-start="{{ r.startTime }}"
+                    data-minutes="{{ r.selectedMinutes }}"
+                    data-title="{{ r.moduleCode }} {{ r.typeOfClass }}"
+                    data-room="{{ r.location }}">
+                    <td>{{ r.day }}</td>
+                    <td>{{ r.startTime }}</td>
+                    <td>{{ r.moduleCode }} {{ r.typeOfClass }} // {{ r.module }}</td>
+                    <td>
+                        <select name="reminder_{{ r.key }}">
+                            <option value="">No reminder</option>
+                            {% for m in options %}
+                                <option value="{{ m }}" {% if r.selectedMinutes == m %}selected{% endif %}>{{ m }} minutes before</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            <button type="submit">Save reminders</button>
+        </form>
+    </div>
+
+    <script src="/reminders.js"></script>
+</body>
+</html>

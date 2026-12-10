@@ -1,0 +1,150 @@
+.container {
+    font-family: "Segoe UI";
+
+    display: grid;
+    grid-template:
+    "sidebar timetable"
+    / 1fr 3fr;
+    grid-gap: 10px; 
+    border: 1px solid black;
+    min-height: calc(100vh - 40px);
+}
+
+sidebar{grid-area: sidebar}
+timetable{grid-area: timetable}
+
+.container > * {
+    padding: 5px;
+    border: 1px solid black;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: top;
+    align-items: center;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.sidebar h1 {
+    font-size: 3em;
+    align-self: center;
+}
+
+.sidebar h2 {
+    align-self: center;
+}
+
+.sidebar img {
+    max-height: 50%;
+    max-width: 50%;
+}
+
+
+.timetable {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.event-sel {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.eventselected {
+    background-color: lightgray;
+}
+
+
+.event, .eventselected {
+    display: grid;
+    grid-template: 
+    "eventinfo timeview"
+    /3fr 1fr;
+    padding: 10px;
+    border: 1px solid black;
+    flex-grow: 1;
+    min-height: fit-content;
+}
+
+.event h1 {
+    font-size: 30px;
+}
+
+.event p {
+    font-size: 15px;
+}
+
+.time-view {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-self: center;
+    border: 1px solid black;
+    padding: 10px;
+    
+}
+
+.change-times, .confirm, button {
+    border: 1px solid black;
+    padding: 5px;
+    background-color: lightgray;
+    font-style: italic;
+    display: flex;
+}
+
+.confirm, button, .reminders{
+    background-color: gray;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    font-size: 2em;
+    font-weight: bold;
+    text-decoration: underline;
+    color: white;
+
+}
+
+.reminders {
+    background-color: lightgray;
+    padding: 5px;
+    border: 1px solid black;
+    display: block;
+    align-self: center;
+    width: 65%;
+    color: black;
+}
+
+
+eventinfo{grid-area: event-info}
+timeview{grid-area: time-view;}
+
+@media (max-width: 800px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    max-width: calc(100vw - 40px);
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: row;
+    overflow-wrap: break-word;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .sidebar img {
+    max-width: 15%;
+  }
+}
+
