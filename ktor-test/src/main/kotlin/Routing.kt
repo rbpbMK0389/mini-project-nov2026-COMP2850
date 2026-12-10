@@ -1,20 +1,19 @@
-
 package com.example.com
 
+import io.ktor.http.*
 import io.ktor.server.application.*
+import io.ktor.server.http.content.*
+import io.ktor.server.pebble.*
+import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import io.ktor.server.request.*
-import io.ktor.server.http.content.staticResources
-import io.ktor.http.*
-import io.ktor.server.pebble.*  
 import java.time.DayOfWeek
 import java.time.LocalTime
 
 private const val CSV_PATH = "src/main/resources/data/timetable_data.csv"
 
-// haf: Converted one Event into JSON so can interact w frontend via js 
-// lowkey just ignore this for now lol 
+// haf: Converted one Event into JSON so can interact w frontend via js
+// lowkey just ignore this for now lol
 fun Event.toJson() = """{
     "day": "$day",
     "moduleCode": "$moduleCode",
@@ -47,9 +46,9 @@ fun Application.configureRouting() {
     routing {
         staticResources("/", "static")
 
-// haf: created events route
+        // haf: created events route
         get("/events") {
-            val events = readFile("src/main/resources/data/timetable_data.csv")
+            val events = readFile(CSV_PATH)
 
             val json = events.joinToString(",", "[", "]") {
                 it.toJson()
@@ -57,17 +56,6 @@ fun Application.configureRouting() {
 
             call.respondText(json, ContentType.Application.Json)
         }
-        // haf: created timetable route
-        
-        // get("/") {
-
-        //     val all = readFile("src/main/resources/data/timetable_data.csv") //reads csv data
-        //     val mine = all.filter { it.chosenEvent == true } //only shows the 1st of a set of tutorials
-        //     val byDay = mine.groupBy { it.day } // groups events by day
-        //     val nextClass = byDay.values.firstOrNull()?.firstOrNull()
-
-        //     call.respond(PebbleContent("timetable.peb", mapOf("byDay" to byDay, "nextClass" to (nextClass ?: ""))))
-        // }
 
         get("/") {
             val byDay = allEvents.filter { it.chosenEvent }.byDay() // weekday order, sorted by time
@@ -79,21 +67,24 @@ fun Application.configureRouting() {
             call.respond(PebbleContent("timetable.peb", model))
         }
 
-
         get("/tutorial-select") {
             call.respond(PebbleContent("tutorial-select.peb", mapOf("groups" to selectGroups)))
         }
 
+        // haf : works out a clash warning for every slot before showing the page
         get("/tutorial-select/{groupId}") {
             val group = selectGroups.find { it.id == call.parameters["groupId"] }
                 ?: return@get call.respond(HttpStatusCode.NotFound)
+
+            group.days.flatMap { it.events }.forEach { slot ->
+                val clashing = clashesFor(slot, allEvents)   // allEvents, so your picks are kept
+                slot.clashWarning = clashing.joinToString(", ") { "${it.module} ${it.typeOfClass}" }
+            }
 
             call.respond(PebbleContent("tutorial-select.peb", mapOf("group" to group)))
         }
 
         // collects the data from the form
-        // the css is janky but atp idgaf
-
         post("/submit") {
             val params = call.receiveParameters()
 
@@ -114,12 +105,20 @@ fun Application.configureRouting() {
             val target = groupEvents.find {
                 it.day == day && it.startTime == startTime && it.location == location
             } ?: return@post call.respond(HttpStatusCode.NotFound, "No matching class in that group")
+            
+            // haf: block the swap if it clashes with a class they're already in
+            val clashing = clashesFor(target, allEvents)
+            if (clashing.isNotEmpty()) {
+                return@post call.respond(
+                    HttpStatusCode.Conflict,
+                    "Can't select this slot: it clashes with " +
+                        clashing.joinToString(", ") { "${it.module} ${it.typeOfClass}" }
+                )
+            }
 
             groupEvents.forEach { it.chosenEvent = (it === target) }
 
             call.respondRedirect("/")
         }
-        
-
     }
 }

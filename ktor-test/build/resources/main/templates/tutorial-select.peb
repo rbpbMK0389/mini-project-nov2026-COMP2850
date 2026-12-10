@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Select</title>
+    <link rel="stylesheet" href="/home.css"></link>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1 class="user-name">
+                Select your Class
+            </h1>
+            <img class="pfp" src="/placeholder.png">
+        </div>
+        <div class="timetable">
+            <div class="event-sel">
+                {% for d in group.days %}
+                    {% for e in d.events %}
+                        <div class="event {% if e.chosenEvent %}selected{% endif %}">
+                            <div class="event-info">
+                                <h2 class="day">{{ d.dayName }}</h2>
+                                <h3 class="lecture-code">
+                                    {{ e.moduleCode }}
+                                </h3>
+                                <h3 class="room">
+                                    Room: {{ e.location }}
+                                </h3>
+                                <p>Info about lecture blah blah blah</p>
+                            </div>
+                            <div class="time-view">
+                                <h1 class="time">
+                                    {{ e.startTime }} to {{ e.endTime }}
+                                </h1>
+
+                                <!-- CHANGED: on a clashing slot, show a popup and stop the form.
+                                     "return false" is what stops it submitting, so nothing updates -->
+                                <form action="/submit" method="POST"
+                                    {% if e.clashWarning != "" %}
+                                        onsubmit="alert('This slot clashes with {{ e.clashWarning }}, so it cannot be selected.'); return false;"
+                                    {% endif %}>
+                                    <input type="hidden" name="groupId" value="{{ group.id }}">
+                                    <input type="hidden" name="day" value="{{ d.day }}">
+                                    <input type="hidden" name="startTime" value="{{ e.startTime }}">
+                                    <input type="hidden" name="location" value="{{ e.location }}">
+                                    <button type="submit">
+                                        Confirm
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

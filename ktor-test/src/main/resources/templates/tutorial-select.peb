@@ -16,11 +16,11 @@
         </div>
         <div class="timetable">
             <div class="event-sel">
-                {% for d in group.days %}  
-                        {% for e in d.events %}
-                        <div class="event{% if e.chosenEvent %}selected{% endif %}">
+                {% for d in group.days %}
+                    {% for e in d.events %}
+                        <div class="event {% if e.chosenEvent %}selected{% endif %}">
                             <div class="event-info">
-                                <h2 class="day">{{ d.dayName }}</h2>  
+                                <h2 class="day">{{ d.dayName }}</h2>
                                 <h3 class="lecture-code">
                                     {{ e.moduleCode }}
                                 </h3>
@@ -33,7 +33,13 @@
                                 <h1 class="time">
                                     {{ e.startTime }} to {{ e.endTime }}
                                 </h1>
-                                <form action="/submit" method="POST">
+
+                                <!-- CHANGED: on a clashing slot, show a popup and stop the form.
+                                     "return false" is what stops it submitting, so nothing updates -->
+                                <form action="/submit" method="POST"
+                                    {% if e.clashWarning != "" %}
+                                        onsubmit="alert('This slot clashes with {{ e.clashWarning }}, so it cannot be selected.'); return false;"
+                                    {% endif %}>
                                     <input type="hidden" name="groupId" value="{{ group.id }}">
                                     <input type="hidden" name="day" value="{{ d.day }}">
                                     <input type="hidden" name="startTime" value="{{ e.startTime }}">

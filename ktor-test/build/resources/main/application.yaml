@@ -1,0 +1,12 @@
+ktor:
+  deployment:
+    port: 8080
+    host: "localhost"
+    watch:
+      - classes
+      - resources
+  application:
+    modules:
+      - com.example.com.MainKt.mainModule
+      
+
