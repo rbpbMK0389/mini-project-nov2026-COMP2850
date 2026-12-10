@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- Any text marked with (*) is a marker that this text should match data from a db, csv ect -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="home.css">
+    <title>Home</title>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1 class="user-name">
+                Your Timetable
+            </h1>
+            <img class="pfp" src="placeholder.png">
+            {% if nextClass is not null %}
+                <h1 class="next-room">Next Room: {{ nextClass.location }}</h1>
+                <h1 class="next-lecture-time">
+                    {{ nextClass.startTime }}
+                </h1>
+            {% endif %}
+        </div>
+
+        <div class="timetable">
+            {% for d in byDay %}
+                <div class="day-group">
+                    <h1 class="day">{{ d.dayName }}</h1>
+
+                    {% for e in d.events %}
+                        <div class="event">
+                            <div class="event-info">
+                                <h3 class="lecture-code">{{ e.moduleCode }}</h3>
+                                <h3 class="room">Room: {{ e.location }}</h3>
+                                <p>{{ e.typeOfClass }} // {{ e.module }}</p>
+                            </div>
+                            <div class="time-view">
+                                <h1 class="time">{{ e.startTime }} to {{ e.endTime }}</h1>
+                                {% if e.seeAllStatus %}
+                                    <h1 class="change-times">
+                                        <a href="/tutorial-select/{{ e.groupId }}">See All</a>
+                                    </h1>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
