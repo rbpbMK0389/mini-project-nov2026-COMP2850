@@ -19,17 +19,27 @@ data class Event (
     val location: String,  // haf: added location 
     val professor: String, // haf: added prof details
     val seeAllStatus: Boolean,
-    val chosenEvent: Boolean
+    var chosenEvent: Boolean
 ) {
     val groupId: String
         get() = "$moduleCode-${typeOfClass.trim().lowercase().replace(" ", "-")}-${module.trim().lowercase().replace(" ", "-")}"
+
+    fun toggleChosenEventStatus(): Boolean {
+        chosenEvent = !chosenEvent
+
+        return chosenEvent
+    }
 }
 
+
+
+// collect events by day
 data class DayEvents(
     val day: DayOfWeek,
     val events: List<Event>
 )
 
+// collect events by type of class + module
 data class SelectGroup(
     val id: String,
     val module: String,
@@ -37,6 +47,7 @@ data class SelectGroup(
     val days: List<DayEvents>
 )
 
+// group a list of events by day
 fun List<Event>.byDay(): List<DayEvents> =
     groupBy { it.day }
         .map { (day, events) -> DayEvents(day, events.sortedBy { it.startTime }) }
@@ -76,6 +87,8 @@ fun readFile(filePath: String): List<Event> {
     
     return eventList
 }
+
+// toggling between event being chosen
 
     
     

@@ -94,11 +94,15 @@ timetable{grid-area: timetable}
     padding: 5px;
     background-color: lightgray;
     font-style: italic;
+    display: block;
 
 }
 
-.confirm {
+.confirm, button{
     background-color: gray;
+    cursor: pointer;
+    display: block;
+
 }
 
 
