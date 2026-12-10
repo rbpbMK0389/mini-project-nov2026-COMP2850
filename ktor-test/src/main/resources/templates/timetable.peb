@@ -25,7 +25,7 @@
         <div class="timetable">
             {% for d in byDay %}
                 <div class="day-group">
-                    <h1 class="day">{{ d.dayName }}</h1>
+                    <h1 class="day">{{ d.day }}</h1>
 
                     {% for e in d.events %}
                         <div class="event">
