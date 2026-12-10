@@ -18,7 +18,7 @@
             <div class="event-sel">
                 {% for d in group.days %}
                     {% for e in d.events %}
-                        <div class="event {% if e.chosenEvent %}selected{% endif %}">
+                        <div class="event{% if e.chosenEvent %}selected{% endif %}">
                             <div class="event-info">
                                 <h2 class="day">{{ d.dayName }}</h2>
                                 <h3 class="lecture-code">

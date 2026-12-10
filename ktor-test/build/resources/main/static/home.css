@@ -95,10 +95,11 @@ timetable{grid-area: timetable}
     background-color: lightgray;
     font-style: italic;
     display: flex;
+    color: black;
 
 }
 
-.confirm, button{
+.confirm, button, .reminders{
     background-color: gray;
     cursor: pointer;
     width: 100%;
@@ -106,7 +107,18 @@ timetable{grid-area: timetable}
     font-size: 2em;
     font-weight: bold;
     text-decoration: underline;
+    color: white;
 
+}
+
+.reminders {
+    background-color: lightgray;
+    padding: 5px;
+    border: 1px solid black;
+    display: block;
+    align-self: center;
+    width: 65%;
+    color: black;
 }
 
 

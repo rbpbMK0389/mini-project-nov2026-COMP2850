@@ -20,6 +20,7 @@
                     {{ nextClass.startTime }}
                 </h1>
             {% endif %}
+            <a class="reminders" href="/reminders">Go to Reminders</a>
         </div>
 
         <div class="timetable">
