@@ -39,7 +39,7 @@
                                     <input type="hidden" name="startTime" value="{{ e.startTime }}">
                                     <input type="hidden" name="location" value="{{ e.location }}">
                                     <button type="submit">
-                                        <h1>Confirm</button>
+                                        Confirm
                                     </button>
                                 </form>
                             </div>

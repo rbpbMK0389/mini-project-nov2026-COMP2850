@@ -89,19 +89,23 @@ timetable{grid-area: timetable}
     
 }
 
-.change-times, .confirm {
+.change-times, .confirm, button {
     border: 1px solid black;
     padding: 5px;
     background-color: lightgray;
     font-style: italic;
-    display: block;
+    display: flex;
 
 }
 
 .confirm, button{
     background-color: gray;
     cursor: pointer;
-    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 2em;
+    font-weight: bold;
+    text-decoration: underline;
 
 }
 
