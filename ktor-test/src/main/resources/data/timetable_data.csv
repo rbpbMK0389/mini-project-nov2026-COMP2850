@@ -1,11 +1,34 @@
 day, module-code, module, typeOfClass, start-time, end-time, location, professor, see-all-status, chosen-event
+Monday, 2870, Discrete Maths, Lecture, 09:00, 10:00, Roger Stevens LT3, Dr Hughes, false, true
 Monday, 2850, Software Engineering, Lecture, 10:00, 11:00, Cohen A & B, Dr Thomas, false, true
+Monday, 2860, Computer Architecture, Lecture, 11:00, 12:00, Roger Stevens LT2, Dr Nakamura, false, true
 Monday, 2870, Maths, Lecture, 13:00, 14:00, Roger Stevens LT1, Dr Patel, false, true
+Monday, 2860, Computer Architecture, Lab, 14:00, 16:00, Electronics Lab 3, Dr Nakamura, true, true
+Monday, 2850, Databases, Tutorial, 15:00, 16:00, Bragg 1.08, Dr Reyes, true, false
+Monday, 2860, Computer Architecture, Lab, 16:00, 18:00, Electronics Lab 3, Dr Nakamura, true, false
+Tuesday, 2850, Databases, Lecture, 09:00, 10:00, Cohen A & B, Dr Reyes, false, true
 Tuesday, 2870, Maths, Tutorial, 10:00, 11:00, Bragg 2.10, Dr Patel, true, true
+Tuesday, 2860, Digital Electronics, Lecture, 11:00, 12:00, Roger Stevens LT1, Dr Fraser, false, true
 Tuesday, 2870, Maths, Tutorial, 13:00, 14:00, Bragg 2.10, Dr Patel, true, false
+Tuesday, 2850, Databases, Tutorial, 14:00, 15:00, Bragg 1.08, Dr Reyes, true, true
+Tuesday, 2860, Digital Electronics, Lab, 15:00, 17:00, Electronics Lab 2, Dr Fraser, true, false
 Tuesday, 2870, Maths, Tutorial, 17:00, 18:00, Bragg 2.12, Dr Patel, true, false
+Wednesday, 2870, Statistics, Lecture, 09:00, 10:00, Roger Stevens LT3, Dr Ahmed, false, true
 Wednesday, 2850, Software Engineering, Lab, 10:00, 12:00, Cohen Lab 1, Dr Thomas, true, true
+Wednesday, 2870, Discrete Maths, Tutorial, 12:00, 13:00, Bragg 2.08, Dr Hughes, true, false
 Wednesday, 2850, Software Engineering, Lab, 14:00, 16:00, Cohen Lab 1, Dr Thomas, true, false
+Wednesday, 2860, Digital Electronics, Lab, 16:00, 18:00, Electronics Lab 2, Dr Fraser, true, true
+Thursday, 2850, Web Development, Lecture, 09:00, 10:00, Cohen A & B, Dr Lindqvist, false, true
+Thursday, 2870, Discrete Maths, Tutorial, 10:00, 11:00, Bragg 2.08, Dr Hughes, true, true
 Thursday, 2860, Cryptography, Lecture, 11:00, 12:00, Roger Stevens LT2, Dr Okafor, false, true
+Thursday, 2850, Web Development, Lab, 13:00, 15:00, Cohen Lab 2, Dr Lindqvist, true, true
+Thursday, 2870, Statistics, Tutorial, 14:00, 15:00, Bragg 2.10, Dr Ahmed, true, false
+Thursday, 2850, Web Development, Lab, 15:00, 17:00, Cohen Lab 2, Dr Lindqvist, true, false
+Thursday, 2860, Computer Architecture, Tutorial, 16:00, 17:00, Bragg 2.04, Dr Nakamura, true, false
 Friday, 2860, Cryptography, Tutorial, 09:00, 10:00, Bragg 2.04, Dr Williams, true, true
+Friday, 2870, Statistics, Tutorial, 10:00, 11:00, Bragg 2.10, Dr Ahmed, true, true
+Friday, 2860, Computer Architecture, Tutorial, 11:00, 12:00, Bragg 2.04, Dr Nakamura, true, true
+Friday, 2850, Databases, Tutorial, 12:00, 13:00, Bragg 1.08, Dr Reyes, true, false
+Friday, 2860, Cryptography, Lab, 13:00, 15:00, Electronics Lab 1, Dr Williams, true, true
 Friday, 2860, Cryptography, Tutorial, 15:00, 16:00, Bragg 2.04, Dr Williams, true, false
+Friday, 2860, Cryptography, Lab, 15:00, 17:00, Electronics Lab 1, Dr Williams, true, false
